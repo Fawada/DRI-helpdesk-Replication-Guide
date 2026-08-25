@@ -164,7 +164,7 @@ architecture — is reused unchanged.
 
 Developed by **Dr Fawada Qaiser**
 Lead Data & AI Engineer, DiRAC / Durham University
-Honorary Lecturer in ML, AI and Data Science, University of Liverpool
+
 
 Part of the DRI HPC federation AI helpdesk initiative.
 
