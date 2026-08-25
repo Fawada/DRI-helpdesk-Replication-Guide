@@ -15,8 +15,7 @@ them to a local language model. No data leaves your site. No OpenAI API key
 needed. Runs entirely on your existing GPU hardware via Ollama.
 
 The system was built and deployed at COSMA (Durham University) and successfully
-replicated at Keele University's GreenHPC cluster from a single Word document
-in under two hours. This guide documents exactly how to do that.
+replicated at Keele University's GreenHPC cluster from a single Word document. This guide documents exactly how to do that.
 
 ---
 
