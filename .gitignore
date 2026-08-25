@@ -10,3 +10,4 @@ __pycache__/
 hpc-helpdesk-env/
 *.heartbeat
 benchmark/benchmark_report.json
+benchmark/benchmark_concurrent_report.json
