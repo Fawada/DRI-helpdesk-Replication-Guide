@@ -168,7 +168,7 @@ Lead Data & AI Engineer, DiRAC / Durham University
 
 Part of the DRI HPC federation AI helpdesk initiative.
 
-For questions: dc-qais1@durham.ac.uk
+For questions: fawada.qaiser@durham.ac.uk
 
 ---
 
