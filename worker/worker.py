@@ -328,6 +328,7 @@ def process(claimed_path):
         print(f"[worker] Retrieving context...", flush=True)
         qb = QueryBundle(query_str=query)
         source_nodes = hybrid.retrieve(qb)
+        t_retrieval = time.time() - t0
 
         # Build context with readthedocs URLs so model can cite them
         context = "\n\n".join(
@@ -344,12 +345,16 @@ def process(claimed_path):
         # Phase 2: Stream generation directly via Ollama HTTP API
         prompt = QA_PROMPT_TEMPLATE.format(context=context, query=query)
         print(f"[worker] Streaming from Ollama...", flush=True)
+        t_gen_start = time.time()
         full_text = stream_ollama(prompt, stream_path)
+        t_generation = time.time() - t_gen_start
 
         elapsed = time.time() - t0
-        print(f"[worker] Done in {elapsed:.1f}s", flush=True)
+        print(f"[worker] Done in {elapsed:.1f}s "
+              f"(retrieval {t_retrieval:.2f}s, generation {t_generation:.2f}s)", flush=True)
 
         log.info(f"answered id={rid} elapsed={elapsed:.1f}s "
+                 f"retrieval={t_retrieval:.2f}s generation={t_generation:.2f}s "
                  f"sources={[s['file'] for s in sources]}")
 
         write_response(response_path, {
@@ -357,10 +362,14 @@ def process(claimed_path):
             "answer": full_text,
             "sources": sources,
             "elapsed_s": elapsed,
+            "t_retrieval_s": t_retrieval,
+            "t_generation_s": t_generation,
             "model": LLM_MODEL,
         })
 
-        _write_done(done_path, ok=True, elapsed=elapsed, sources=sources, model=LLM_MODEL)
+        _write_done(done_path, ok=True, elapsed=elapsed,
+                    t_retrieval=t_retrieval, t_generation=t_generation,
+                    sources=sources, model=LLM_MODEL)
 
     except Exception as e:
         tb = traceback.format_exc()
