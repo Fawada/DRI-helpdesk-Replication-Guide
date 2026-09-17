@@ -11,3 +11,6 @@ hpc-helpdesk-env/
 *.heartbeat
 benchmark/benchmark_report.json
 benchmark/benchmark_concurrent_report.json
+benchmark/benchmark_tokens_report_GPU.json
+benchmark/benchmark_report.json
+benchmark/benchmark_concurrent_report*.json
